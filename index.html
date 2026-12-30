@@ -24,7 +24,12 @@ h1{font-size:min(20.5vw,168px);line-height:1;letter-spacing:-.03em;display:flex;
 #fal{font-weight:700;margin-top:var(--e3)}
 #cuenta{display:grid;grid-template-columns:repeat(4,1fr);margin:var(--e1) auto 0;padding:0;list-style:none;max-width:540px}#cuenta b{display:block;font:400 clamp(38px,9.5vw,54px)/1.1 var(--t);color:var(--o)}#cuenta span{font-size:17px}
 #feliz{font:400 clamp(38px,9vw,64px)/1.1 var(--t);color:var(--o);margin-top:var(--e3)}
-.mesa{display:flex;justify-content:center;align-items:end;margin-top:var(--e3);height:clamp(150px,21vw,210px)}.mesa img{width:auto;flex:none}.mesa img:nth-child(1){height:100%;--i:0}.mesa img:nth-child(2){height:88%;margin-left:-1.5%;--i:1;z-index:1}.mesa img:nth-child(3){height:76%;margin-left:.5%;--i:2;z-index:2}.mesa img:nth-child(4){height:66%;margin-left:.5%;--i:3}
+/* pila de objetos y nieve */
+.pila{position:absolute;inset:0;width:100%;height:100%;z-index:0}header>:not(.pila):not(.dr):not(.gu){position:relative;z-index:2}header>h1:not(.pila):not(.dr):not(.gu){z-index:1}.gu{z-index:2}section>.w,footer p{position:relative;z-index:2}
+.lugar{height:clamp(225px,25vw,350px);pointer-events:none}.dr{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(44px,6vw,84px);z-index:1;pointer-events:none;display:block}
+main>section:first-child::before{content:none}main>section:first-child{padding-top:var(--e3)}
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+button,.bt{position:relative}button:not(.tx):not(:disabled)::before,.bt::before{content:"";position:absolute;left:5px;right:5px;top:-6px;height:17px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 17' preserveAspectRatio='none'%3E%3Cpath d='M2 10C3 5 12 6 20 4s16 1 26 0 18-4 30-2 18 3 28 1 20-3 30-1 16 3 26 1 22-1 30 1 8 4 8 7-7 3-12 2-8 5-15 5-9-5-17-4-9 3-16 2-10-4-18-3-10 7-18 6-9-6-17-6-10 3-18 3-10-4-18-3-8 5-15 5-10-6-17-5-9 1-8-4z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%;filter:drop-shadow(0 1px 1px rgba(20,5,5,.22))}
 .pasos,.esp,.fig{list-style:none;padding:0;margin:var(--e3) 0 0;display:grid}
 .pasos,.esp{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--e2) var(--e3)}.pasos h3{color:var(--r)}.pasos p,.esp p{margin-top:var(--e1);max-width:27em}
 .to{grid-column:1/-1}.sub{font-size:clamp(28px,6.4vw,38px);margin-top:var(--e4)}.sub+.esp,.sub+.pr3{margin-top:var(--e2)}.pr3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.esp{gap:var(--e3)}
@@ -47,13 +52,11 @@ h1>span{white-space:nowrap;flex:none}h1 span span{display:inline-block}
 .gu{animation:baja .9s cubic-bezier(.22,1,.36,1) both}
 h1 span span{animation:sube .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*70ms + .15s)}
 h1 img{transform-origin:50% 56%;animation:cae .9s cubic-bezier(.22,1,.36,1) .45s both,mece 4.5s ease-in-out 1.4s infinite}
-.mesa img{transform-origin:50% 100%;animation:asoma .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*90ms + .5s)}
 #cuenta .tic{animation:tic .3s ease-out}
 .fig rect{transform-box:fill-box;transform-origin:center}
 .fig .on rect.g{animation:sella .34s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*var(--p,130ms))}
 #prenda.gira{opacity:.75}#prenda.sale{animation:sale .45s cubic-bezier(.22,1,.36,1)}
 }
-@keyframes asoma{from{transform:translateY(105%)}}
 @keyframes baja{from{transform:translate(-50%,-110%)}}
 @keyframes sube{from{transform:translateY(50%) scale(.8);opacity:0}}
 @keyframes cae{from{transform:translateY(-120%) rotate(-25deg);opacity:0}}
@@ -62,10 +65,10 @@ h1 img{transform-origin:50% 56%;animation:cae .9s cubic-bezier(.22,1,.36,1) .45s
 @keyframes sella{from{fill:#d9ccb0;transform:scale(.35)}}
 @keyframes sale{from{transform:scale(.86);opacity:.2}}
 </style></head><body>
-<header><img class="gu" src="img/guir.webp" width="1372" height="242" alt=""><h1 aria-label="Bingo"><span aria-hidden="true"><span style="--i:0">B</span><span style="--i:1">I</span><span style="--i:2">N</span><span style="--i:3">G</span></span><img class="" src="img/sol.webp" width="520" height="598" alt=""></h1>
+<header><canvas class="pila" aria-hidden="true"></canvas><img class="gu" src="img/guir.webp" width="1372" height="242" alt=""><h1 aria-label="Bingo"><span aria-hidden="true"><span style="--i:0">B</span><span style="--i:1">I</span><span style="--i:2">N</span><span style="--i:3">G</span></span><img class="" src="img/sol.webp" width="520" height="598" alt=""></h1>
 <p class="cta">Suena una canción.<br>Si está en tu cartón, marcala.</p>
 <p id="fal">Para el 2027 faltan</p><ul id="cuenta"></ul><p id="feliz" hidden>¡Feliz 2027!</p>
-<div class="mesa"><img src="img/arbol.webp" width="420" height="646" alt=""><img src="img/sidra.webp" width="220" height="679" alt=""><img src="img/pan.webp" width="420" height="651" alt=""><img src="img/mate.webp" width="420" height="544" alt=""></div></header>
+<div class="lugar"></div><svg class="dr" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path fill="#f3dcc0" d="M0 34C150 8 270 26 420 42S700 58 850 26s300-22 420 2 120 14 170 4V84H0z"/><path fill="#fff3dc" d="M0 44C120 22 230 40 360 54S600 66 740 48s230-30 380-12 210 26 320 4V84H0z"/></svg></header>
 <main>
 <section class="cr"><div class="w"><h2>Cómo se juega</h2><p class="lead">Es un bingo con canciones en vez de números. Necesitás una lapicera y tu cartón, que tiene 16 títulos argentinos. No hay dos cartones iguales y en cada ronda te toca uno nuevo.</p><ol class="pasos"><li><h3>1. Escuchá</h3><p>Las canciones salen por sorteo, así que nadie sabe cuál viene, ni Mai. Suenan unos segundos nomás, una sola vez.</p></li><li><h3>2. Marcá</h3><p>¿La reconociste y está en tu cartón? Marcá el título. No vale decirlo en voz alta.</p></li><li><h3>3. Gritá</h3><p>“¡Línea!” si marcaste 4 seguidas. “¡Bingo!” si llenaste el cartón. Gritalo antes de la próxima canción.</p></li><li><h3>4. Mostrá</h3><p>Decile a Mai tu número de cartón y ella lo controla. Si te equivocaste, cumplís una prenda.</p></li><li class="to"><h3>5. Ganá</h3><p>El primer cartón lleno gana la ronda. Quien gana dos rondas se lleva el premio. Si hay tres ganadores distintos, los tres van a una final de karaoke.</p></li></ol>
 <h3 class="sub">Reglas especiales</h3><ul class="esp"><li><img src="img/mate.webp" width="420" height="544" alt="" loading=lazy><div><h4>¡Cambio!</h4><p>Una vez por ronda, Mai grita “¡cambio!”. Todos pasan su cartón a la derecha, como el mate, y siguen con el que les tocó.</p></div></li><li><img src="img/estrella.webp" width="360" height="481" alt="" loading=lazy><div><h4>Duelo de estribillo</h4><p>¿Dos gritan a la vez y los dos cartones están bien? Cada uno canta el estribillo de la última canción. La mesa vota y gana el más aplaudido.</p></div></li><li><img src="img/baston.webp" width="240" height="619" alt="" loading=lazy><div><h4>Prenda al peor cartón</h4><p>Cuando alguien canta bingo, todos cuentan sus canciones marcadas. El que tiene menos cumple una prenda.</p></div></li><li><img src="img/bola.webp" width="330" height="518" alt="" loading=lazy><div><h4>La apuesta de la noche</h4><p>Antes de empezar, cada uno anota en un papel quién va a cantar el primer bingo. Los que aciertan eligen quién cumple una prenda.</p></div></li></ul></div></section>
@@ -83,8 +86,8 @@ h1 img{transform-origin:50% 56%;animation:cae .9s cubic-bezier(.22,1,.36,1) .45s
 <details><summary>En el cambio, ¿qué pasa con lo que ya marqué?</summary><p>Se queda en el cartón. Desde ese momento jugás con lo que marcó la otra persona y con su número de cartón.</p></details>
 <details><summary>¿Qué canto si llego a la final?</summary><p>La última canción que sonó en la ronda que ganaste, o sea, la que te dio el bingo. Mai la busca en versión karaoke.</p></details>
 <details><summary>¿Puedo ganar línea y bingo?</summary><p>Sí. Después de la línea la ronda sigue hasta que alguien llene un cartón.</p></details></div></div></section>
-</main><footer><p>¡Feliz Año Nuevo, familia!</p></footer><canvas id="cf" aria-hidden="true"></canvas>
-<script>{
+</main><footer><p>¡Feliz Año Nuevo, familia!</p></footer><canvas id="nieve" aria-hidden="true"></canvas><canvas id="cf" aria-hidden="true"></canvas>
+<script src="matter.min.js"></script><script>{
 const $=i=>document.getElementById(i),fin=Date.parse('2027-01-01T00:00:00-03:00');
 $('cuenta').innerHTML=['días','horas','min','seg'].map(t=>'<li><b>0</b><span>'+t+'</span></li>').join('');const n=[...document.querySelectorAll('#cuenta b')];
 const tic=()=>{const s=Math.floor((fin-Date.now())/1000);if(s<=0){$('cuenta').style.display='none';$('fal').hidden=true;$('feliz').hidden=false;return clearInterval(iv)}[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>n[i].textContent=v)};
@@ -108,10 +111,49 @@ mov={sol:[[{rotate:'0deg'},{rotate:'360deg'}],1100],hornero:[[{translate:'0 0',s
 mate:[[{rotate:'0deg'},{rotate:'-24deg'},{rotate:'14deg'},{rotate:'-6deg'},{rotate:'0deg'}],900],arbol:[[{rotate:'0deg'},{rotate:'-7deg'},{rotate:'7deg'},{rotate:'-5deg'},{rotate:'4deg'},{rotate:'0deg'}],600],
 sidra:[[{translate:'0 0'},{translate:'-4px 0'},{translate:'4px 0'},{translate:'-4px 0'},{translate:'0 -26px'},{translate:'0 0'}],750]},
 col=[[{rotate:'0deg'},{rotate:'22deg'},{rotate:'-16deg'},{rotate:'9deg'},{rotate:'0deg'}],1000],
-nota={sol:[784,988,1175],hornero:[1568,1760,1568],mate:[523],arbol:[659,784],pan:[587,880],sidra:[1047,1319,1568],baston:[698],bola:[880],estrella:[1047,1319],guir:[1319,1047,1319,1047]};
+nota={sol:[784,988,1175],hornero:[1568,1760,1568],mate:[523],arbol:[659,784],pan:[587,880],sidra:[1047,1319,1568],baston:[698],bola:[880],estrella:[1047,1319],guir:[1319,1047,1319,1047],ceibo:[587,784]};
 document.querySelectorAll('header img,.con img,.esp img,.pie img').forEach(e=>{const n=e.getAttribute('src').match(/(\w+)\.webp/)[1];e.classList.add('toca');e.draggable=false;
 e.onclick=v=>{const b=e.getBoundingClientRect();suena(...nota[n]);if(M()){if(n==='guir')e.animate([{rotate:'0deg'},{rotate:'1.6deg'},{rotate:'-1.4deg'},{rotate:'.7deg'},{rotate:'0deg'}],{duration:1000,easing:'ease-in-out'});else{const[k,d]=mov[n]||col;e.getAnimations().filter(a=>a.id==='t').forEach(a=>a.cancel());e.animate(k,{duration:d,easing:n==='sol'?E.cubic:'ease-in-out',id:'t'})}}
 suelta(n==='guir'?v.clientX:b.left+b.width/2,n==='guir'?v.clientY:b.top+b.height*(n==='sidra'?.05:.4),n==='sidra'?34:n==='guir'?20:14,n==='sidra'?1.5:1)}});
+/* objetos que caen detrás del título, chocan y se apilan sobre la nieve */
+(()=>{if(!window.Matter)return;const{Engine,Bodies,Body,Composite,Query,Sleeping,Vertices}=Matter,
+F={"mate":[420,544,[307,6,418,203,343,456,311,502,261,531,206,542,105,534,38,489,4,403,4,327,48,200,109,124,287,1]],"arbol":[420,646,[257,643,156,642,15,530,1,507,29,382,126,64,182,6,200,1,288,68,418,501,405,527]],"sol":[520,598,[518,336,506,432,447,516,365,582,258,596,159,583,74,517,15,439,1,330,15,233,76,150,266,1,442,148,504,226]],"estrella":[360,481,[294,477,67,476,1,272,149,20,170,1,202,15,358,264]],"sidra":[220,679,[140,676,33,665,12,653,1,625,5,362,63,42,96,0,122,4,154,43,216,396,217,627,196,660]],"baston":[240,619,[125,1,144,2,163,19,229,228,238,281,216,571,199,605,175,617,149,613,123,589,9,327,1,293,10,224,103,22]],"pan":[420,651,[213,1,381,200,411,260,416,376,374,608,341,627,270,642,161,647,76,627,43,604,1,312,17,239,58,173,193,8]],"hornero":[480,478,[478,349,242,476,188,470,128,433,51,311,1,132,163,7,222,6,286,71]],"bola":[330,518,[165,516,103,505,61,481,23,438,0,361,13,289,150,6,171,1,195,17,314,281,329,358,312,429,275,477,231,503]],"ceibo":[420,540,[418,291,322,485,245,538,210,529,148,492,0,313,15,252,38,206,213,1,235,10,382,196]]},
+T={mate:1,arbol:1.4,sol:1.15,estrella:.85,sidra:1.4,baston:1.15,pan:1.2,hornero:.95,bola:.95,ceibo:1.05};
+const h=document.querySelector('header'),cv=h.querySelector('.pila'),x=cv.getContext('2d'),en=Engine.create({enableSleeping:true,positionIterations:10,velocityIterations:8});
+let W=0,H=0,d=1,muros=[],cosas=[],cola=[],car=[],pasos=0,raf=0,ant=0,resto=0,vis=true;
+const mide=()=>{const w=h.clientWidth,a=h.clientHeight;if(w===W&&a===H)return;const k=W?w/W:1,dy=a-H;d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=a*d;
+if(H)cosas.forEach(o=>{Sleeping.set(o.b,false);Body.setPosition(o.b,{x:o.b.position.x*k,y:o.b.position.y+dy})});W=w;H=a;
+Composite.remove(en.world,muros);const q={isStatic:true,friction:.9},p=Math.min(84,Math.max(44,innerWidth*.06))*.38;
+muros=[Bodies.rectangle(W/2,H-p+100,W*3,200,q),Bodies.rectangle(-104,H/2-2000,200,H+6000,q),Bodies.rectangle(W+104,H/2-2000,200,H+6000,q)];Composite.add(en.world,muros);anda()};
+const crea=(n,img,U)=>{const[w,a,p]=F[n],e=U*T[n]/a,v=[];for(let i=0;i<p.length;i+=2)v.push({x:p[i]*e,y:p[i+1]*e});const c=Vertices.centre(v),m=12,s=document.createElement('canvas');
+s.width=(w*e+m*2)*d;s.height=(a*e+m*2)*d;const g=s.getContext('2d');g.scale(d,d);g.imageSmoothingQuality='high';g.shadowColor='rgba(20,5,5,.38)';g.shadowBlur=6*d;g.shadowOffsetY=3*d;g.drawImage(img,m,m,w*e,a*e);
+return{n,s,w:w*e+m*2,h:a*e+m*2,cx:c.x+m,cy:c.y+m,v}};
+const suelto=()=>{const o=cola.shift(),t=o.w/2;/* carriles: reparte la caída a lo ancho */if(!car.length)car=Array.from({length:Math.max(4,Math.round(W/150))},(_,i)=>i).sort(()=>Math.random()-.5);const nc=Math.max(4,Math.round(W/150));o.b=Bodies.fromVertices(Math.min(W-t,Math.max(t,(car.pop()+Math.random())/nc*W)),-o.h,[o.v],{restitution:.22,friction:.6,frictionStatic:.9,frictionAir:.006,density:.001,angle:(Math.random()-.5)*1.2,sleepThreshold:45});
+Body.setAngularVelocity(o.b,(Math.random()-.5)*.08);cosas.push(o);Composite.add(en.world,o.b)};
+const sim=()=>{if(cola.length&&pasos++%8===0)suelto();Engine.update(en,1000/60);for(const o of cosas)if(o.b.position.y>H+200){Body.setPosition(o.b,{x:W/2,y:-o.h});Body.setVelocity(o.b,{x:0,y:0})}};
+const dibuja=()=>{x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);for(const o of cosas){const c=Math.cos(o.b.angle)*d,s=Math.sin(o.b.angle)*d;x.setTransform(c,s,-s,c,o.b.position.x*d,o.b.position.y*d);x.drawImage(o.s,-o.cx,-o.cy,o.w,o.h)}};
+const cuadro=t=>{raf=0;resto=Math.min(resto+t-ant,50);ant=t;while(resto>=16.6){sim();resto-=16.6}dibuja();if(vis&&(cola.length||cosas.some(o=>!o.b.isSleeping)))raf=requestAnimationFrame(cuadro)};
+const anda=()=>{if(!cosas.length&&!cola.length)return;if(!M()){for(let i=0;i<900;i++)sim();return dibuja()}if(!raf&&vis){ant=performance.now();raf=requestAnimationFrame(cuadro)}};
+const toco=e=>{const r=h.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top};if(p.y>H-20)return;const b=Query.point(cosas.map(o=>o.b),p).pop();return b&&cosas.find(o=>o.b===b)};
+h.addEventListener('click',e=>{if(e.target.closest('img'))return;const o=toco(e);if(!o)return;suena(...nota[o.n]);if(!M())return;cosas.forEach(c=>Sleeping.set(c.b,false));
+Body.setVelocity(o.b,{x:(Math.random()-.5)*7,y:-13});Body.setAngularVelocity(o.b,(Math.random()-.5)*.35);suelta(e.clientX,e.clientY,o.n==='sidra'?34:14,o.n==='sidra'?1.5:1);anda()});
+h.addEventListener('mousemove',e=>{h.style.cursor=toco(e)?'pointer':''});
+new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)anda()}).observe(h);
+const N=Object.keys(F);Promise.all(N.map(n=>new Promise(s=>{const i=new Image;i.onload=()=>s(i);i.onerror=()=>s(0);i.src='img/'+n+'.webp'}))).then(I=>{mide();
+const U=Math.min(132,54+W*.052),n=Math.round(Math.min(32,Math.max(13,W/U*2.1)));let L=[];while(L.length<n)L.push(...N.map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(k=>k[1]));
+cola=L.slice(0,n).filter(k=>I[N.indexOf(k)]).map(k=>crea(k,I[N.indexOf(k)],U*(.92+Math.random()*.16)));setTimeout(anda,M()?450:0);new ResizeObserver(mide).observe(h)})})();
+/* nieve en toda la página */
+(()=>{const cv=$('nieve'),x=cv.getContext('2d');let W,H,d,S,P=[],ant=0,raf=0;
+/* copos dibujados una sola vez: blancos, con un borde suave para que se vean sobre el crema */
+const copo=(r,c)=>{const s=document.createElement('canvas'),t=(r+3)*2;s.width=s.height=t*d;const g=s.getContext('2d');g.scale(d,d);g.translate(t/2,t/2);
+const tr=()=>{g.beginPath();if(!c)return g.arc(0,0,r,0,7);for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.moveTo(0,0);g.lineTo(0,-r);g.moveTo(-r*.3,-r*.88);g.lineTo(0,-r*.58);g.lineTo(r*.3,-r*.88)}};
+g.lineCap=g.lineJoin='round';tr();if(c){g.strokeStyle='rgba(150,95,70,.32)';g.lineWidth=r*.24+1.4;g.stroke();g.strokeStyle='#fff';g.lineWidth=r*.24;g.stroke()}else{g.strokeStyle='rgba(150,95,70,.3)';g.lineWidth=1.4;g.stroke();g.fillStyle='#fff';g.fill()}return{s,t}};
+const arma=()=>{const w=innerWidth,h=innerHeight,nw=w!==W;W=w;H=h;d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;if(!nw&&P.length)return pinta();
+S=[copo(1.6),copo(2.6),copo(3.8),copo(5),copo(7,1),copo(10,1)];const n=Math.round(Math.min(130,Math.max(48,W*H/8500)));
+P=Array.from({length:n},()=>{const c=Math.random()<.24,k=c?4+(Math.random()<.4):Math.floor(Math.random()*4),z=c?(k-3)/2:(k+1)/4;return{k,x:Math.random()*W,y:Math.random()*H,v:22+z*38+Math.random()*14,a:6+Math.random()*16,f:.4+Math.random()*.7,q:Math.random()*7,r:Math.random()*7,g:c?(Math.random()-.5)*1.4:0,o:.6+z*.38}});pinta()};
+const pinta=()=>{x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);for(const p of P){const{s,t}=S[p.k],a=p.x+Math.sin(p.q)*p.a;x.globalAlpha=p.o;if(p.g){const c=Math.cos(p.r)*d,n=Math.sin(p.r)*d;x.setTransform(c,n,-n,c,a*d,p.y*d);x.drawImage(s,-t/2,-t/2,t,t);x.setTransform(d,0,0,d,0,0)}else x.drawImage(s,a-t/2,p.y-t/2,t,t)}};
+const cae=t=>{const s=Math.min((t-ant)/1000,.05);ant=t;for(const p of P){p.y+=p.v*s;p.q+=p.f*s;p.r+=p.g*s;if(p.y>H+14){p.y=-14;p.x=Math.random()*W}}pinta();raf=M()?requestAnimationFrame(cae):0};
+const va=()=>{if(M()&&!raf){ant=performance.now();raf=requestAnimationFrame(cae)}};addEventListener('resize',arma);quieto.addEventListener('change',va);arma();va()})();
 /* los cartones de ejemplo se marcan solos */
 const fi=[...document.querySelectorAll('.fig li')],marca=l=>{l.classList.remove('on');void l.offsetWidth;l.classList.add('on')};fi[3].style.setProperty('--p','70ms');
 const io=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){marca(e.target);io.unobserve(e.target)}}),{threshold:.5});
